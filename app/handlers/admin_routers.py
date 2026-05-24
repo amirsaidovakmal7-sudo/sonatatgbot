@@ -108,7 +108,7 @@ async def check_password(message: Message, state: FSMContext):
 @admin_router.message(Command('create_admin'))
 async def create_admin_router(message: Message, state: FSMContext):
     await state.set_state(CreateAdmin.phone_number)
-    await message.answer('Отправьте номер телефона нового админа как в скобках без пробелов(998...)',
+    await message.answer('Отправьте номер телефона нового админа как в скобках без пробелов(+998...)',
                          reply_markup=ReplyKeyboardRemove())
 
 
@@ -158,7 +158,7 @@ async def create_admin_name(message: Message, state: FSMContext):
 @admin_router.message(Command('delete_admin'))
 async def delete_admin_router(message: Message, state: FSMContext):
     await state.set_state(DeleteAdmin.phone_number)
-    await message.answer('Для удаления отправьте номер телефона админа как в скобках без пробелов(998...)',
+    await message.answer('Для удаления отправьте номер телефона админа как в скобках без пробелов(+998...)',
                          reply_markup=ReplyKeyboardRemove())
 
 
@@ -190,7 +190,7 @@ async def delete_admin_phone_number(message: Message, state: FSMContext):
 @admin_router.message(Command('get_admin'))
 async def get_admin_router(message: Message, state: FSMContext):
     await state.set_state(GetAdmin.phone_number)
-    await message.answer('Для получения админа введите его номер телефона как в скобках без пробелов(998...)',
+    await message.answer('Для получения админа введите его номер телефона как в скобках без пробелов(+998...)',
                          reply_markup=ReplyKeyboardRemove())
 
 
