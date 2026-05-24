@@ -51,13 +51,6 @@ class GetStudent(StatesGroup):
 
 
 
-
-class GetTeacherOneLesson(StatesGroup):
-    phone_number = State()
-    id = State()
-    choice = State()
-
-
 class CreateUserLesson(StatesGroup):
     phone_number = State()
     teacher_name = State()
@@ -211,7 +204,8 @@ async def get_admin_number(message: Message, state: FSMContext):
         await state.clear()
         await message.answer(f'Админ найден! \n'
                              f'Имя админа:  {admin.name} \n\n'
-                             f'Номер телеофона:  {admin.phone_number}')
+                             f'Номер телеофона:  {admin.phone_number}\n'
+                             f'Пароль админа: {admin.password}')
         await message.answer('Выберите команду: ', reply_markup=admin_commands())
     elif not admin:
         await state.clear()
